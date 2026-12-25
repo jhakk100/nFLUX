@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <!-- Link production contracts and providers to inject the internal runtime without changing Core. -->
+  <ItemGroup>
+    <Compile Include="../../src/Flux.Core/Contracts.cs" Link="Contracts.cs" />
+    <Compile Include="../../src/Flux.Core/Providers/OpenAiCompatibleProvider.cs" Link="OpenAiCompatibleProvider.cs" />
+    <Compile Include="../../src/Flux.Core/Connections/ModelDiagnostics.cs" Link="ModelDiagnostics.cs" />
+    <Compile Include="../../src/Flux.Core/Connections/ModelHttp.cs" Link="ModelHttp.cs" />
+    <Compile Include="../../src/Flux.Core/Connections/NetworkGuard.cs" Link="NetworkGuard.cs" />
+    <Compile Include="../../src/Flux.Core/Connections/ApiConnectionRegistry.cs" Link="ApiConnectionRegistry.cs" />
+    <Compile Include="../../src/Flux.Core/Connections/RegisteredRoomProvider.cs" Link="RegisteredRoomProvider.cs" />
+    <!-- Runtime discovery and saved paths use the full Core graph in Flux.MlxRuntime.Tests. -->
+    <Compile Include="../../src/Flux.Core/Connections/Managed/*.cs"
+             Exclude="../../src/Flux.Core/Connections/Managed/RuntimeSetupService.cs;../../src/Flux.Core/Connections/Managed/RuntimeChoiceStore.cs"
+             Link="Managed/%(Filename)%(Extension)" />
+    <Compile Include="../../src/Flux.Core/Rooms/RoomContracts.cs" Link="RoomContracts.cs" />
+    <Compile Include="../../src/Flux.Core/Rooms/RoomDirectedDialogue.cs" Link="RoomDirectedDialogue.cs" />
+    <Compile Include="../../src/Flux.Core/Rooms/ArtifactModelPrompt.cs" Link="ArtifactModelPrompt.cs" />
+    <Compile Include="../../src/Flux.Core/Rooms/RoomDemoProvider.cs" Link="RoomDemoProvider.cs" />
+    <Compile Include="../../src/Flux.Core/Rooms/RoomOpenAiProvider.cs" Link="RoomOpenAiProvider.cs" />
+    <Compile Include="../../src/Flux.Core/Skills/SkillContracts.cs" Link="SkillContracts.cs" />
+    <Compile Include="../../src/Flux.Core/Skills/SkillProposal.cs" Link="SkillProposal.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+# Build outputs and local-only data
+**/bin/
+**/obj/
+artifacts/
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+*.user
+*.suo
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.pfx
+*.p12
+*.pem
+*.key
+*.gguf
+*.safetensors
+*.q4nx
+/model-cache/
+/models/
+/llm-community/
+old/

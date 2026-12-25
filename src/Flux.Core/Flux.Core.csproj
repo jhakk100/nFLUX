@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <EmbeddedResource Include="Skills/Assets/NanumGothic-Regular.ttf" LogicalName="Flux.Core.Skills.Assets.NanumGothic-Regular.ttf" />
+    <EmbeddedResource Include="Skills/Assets/NanumGothic-OFL.txt" LogicalName="Flux.Core.Skills.Assets.NanumGothic-OFL.txt" />
+    <EmbeddedResource Include="Skills/Assets/PDFsharp-LICENSE.txt" LogicalName="Flux.Core.Skills.Assets.PDFsharp-LICENSE.txt" />
+    <EmbeddedResource Include="Skills/Assets/PdfPig-LICENSE.txt" LogicalName="Flux.Core.Skills.Assets.PdfPig-LICENSE.txt" />
+    <None Update="Skills/Assets/*LICENSE.txt;Skills/Assets/NanumGothic-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

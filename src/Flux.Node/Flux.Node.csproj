@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>nflux-node</AssemblyName>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>0.10.30-preview</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Flux.RemoteHost/Flux.RemoteHost.csproj" />
+  </ItemGroup>
+</Project>

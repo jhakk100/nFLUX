@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:Flux.Desktop.Localization"
+        x:Class="Flux.Desktop.RoomWindow"
+        Title="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k105}" Width="940" Height="760" MinWidth="680" MinHeight="520"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Background="#1B1B1E">
+    <Border Background="#19191C" BorderBrush="#303035" BorderThickness="0,0,0,1" Padding="22,12">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <StackPanel VerticalAlignment="Center" Spacing="4" Margin="0,0,12,0">
+          <TextBlock Text="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k004}" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock x:Name="RosterSummary" Classes="caption" TextWrapping="Wrap" IsVisible="False"/>
+          <TextBlock x:Name="RoomSummary" Classes="caption" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+        <Button x:Name="TeamButton" Grid.Column="1" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k106}" Classes="subtle" VerticalAlignment="Center"/>
+        <Button x:Name="ReviewButton" Grid.Column="2" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k107}" Classes="ghost" Margin="8,0,0,0" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" MaxWidth="784" Margin="22,10,22,6" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="5" Margin="0,0,10,0">
+        <TextBlock x:Name="CurrentGoal" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxLines="1"/>
+        <TextBlock x:Name="RoomStatus" Foreground="#B3CDFF" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="6">
+        <TextBlock x:Name="WaitTime" VerticalAlignment="Center" Foreground="#B6C4D3"/>
+        <Button x:Name="StopRoom" Classes="ghost" Foreground="#FFB9B4" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k020}"/>
+      </StackPanel>
+      <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,10,0,0">
+        <Button x:Name="EarlierPage" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k108}" Classes="ghost" Padding="6,3"/>
+        <TextBlock x:Name="PageRange" Grid.Column="1" Classes="caption" VerticalAlignment="Center" Margin="8,0"/>
+        <Button x:Name="LaterPage" Grid.Column="2" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k109}" Classes="ghost" Padding="6,3"/>
+        <Button x:Name="LatestPage" Grid.Column="3" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k110}" Classes="subtle" Padding="8,3"/>
+      </Grid>
+    </Grid>
+    <ScrollViewer x:Name="Conversation" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="22,6,22,12">
+      <StackPanel x:Name="Transcript" MaxWidth="768" Spacing="24"/>
+    </ScrollViewer>
+    <StackPanel Grid.Row="3" Margin="20,8,20,12" MaxWidth="784" Spacing="8">
+      <SelectableTextBlock x:Name="RoomError" TextWrapping="Wrap" MaxHeight="55" Foreground="#FFB5A9" IsVisible="False"/>
+      <Border Classes="inputSurface">
+        <Grid RowDefinitions="Auto,Auto">
+          <TextBox x:Name="Direction" Classes="composer" AcceptsReturn="True"
+                   TextWrapping="Wrap" MinHeight="62" MaxHeight="132" MaxLength="32000"/>
+          <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0,6,0,0">
+            <WrapPanel ItemSpacing="3" VerticalAlignment="Center">
+              <Button x:Name="ResumeProjectButton" FontSize="12" Padding="9,6" Classes="subtle" IsVisible="False"/>
+              <Button x:Name="LoadGoal" FontSize="12" Padding="9,6" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k111}" Classes="ghost"/>
+              <Button x:Name="DecideButton" FontSize="12" Padding="9,6" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k112}" Classes="ghost"/>
+            </WrapPanel>
+            <Button x:Name="DirectionButton" FontSize="12" Padding="9,6" Grid.Column="1" Margin="6,0,0,0"/>
+            <Button x:Name="ApproveButton" FontSize="12" Padding="9,6" Grid.Column="2" Content="{Binding English, Source={x:Static loc:UiLocale.Instance}, Converter={x:Static loc:UiLocale.Converter}, ConverterParameter=k113}" Classes="primary" Margin="6,0,0,0"/>
+          </Grid>
+        </Grid>
+      </Border>
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="ProviderHint" Classes="caption" Margin="0,0,8,0" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="ShortcutHint" Grid.Column="1" Classes="caption"/>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</Window>

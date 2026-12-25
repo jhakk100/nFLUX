@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" Version="11.3.24" />
+    <ProjectReference Include="../../src/Flux.Desktop/Flux.Desktop.csproj" />
+    <Compile Include="../Flux.DesktopManagedUiSmoke/SmokeUi.cs" Link="SmokeUi.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,118 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Flux.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <!-- Keep keyboard focus visible with the same restrained palette as the workspace. -->
+  <Application.Resources>
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#28282D"/>
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#28282D"/>
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#92ACDD"/>
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#585B64"/>
+    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#F0F3F6"/>
+    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#ADADB7"/>
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#BDBDC5"/>
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#BDBDC5"/>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector=":is(Window)">
+      <Setter Property="Icon" Value="avares://nflux/Assets/nFU.png" />
+    </Style>
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#1B1B1E" />
+      <Setter Property="Foreground" Value="#ECECEF" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Padding" Value="11,6" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#E9EEFC" />
+      <Setter Property="Foreground" Value="#1D2230" />
+      <Setter Property="BorderBrush" Value="#E9EEFC" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.ghost">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.subtle">
+      <Setter Property="Background" Value="#27272C" />
+      <Setter Property="BorderBrush" Value="#38383F" />
+    </Style>
+    <Style Selector="Button.session">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="10,6" />
+    </Style>
+    <Style Selector="Button.session.selected">
+      <Setter Property="Background" Value="#2C2C32" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.suggestion">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="#3A3A41"/>
+      <Setter Property="CornerRadius" Value="16"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Padding" Value="14,6"/>
+      <Setter Property="Foreground" Value="#C6C6D0"/>
+    </Style>
+    <Style Selector="Border.inputSurface">
+      <Setter Property="Background" Value="#27272C"/>
+      <Setter Property="BorderBrush" Value="#414149"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="18"/>
+      <Setter Property="Padding" Value="11,8,11,11"/>
+    </Style>
+    <Style Selector="Border.inputSurface:focus-within">
+      <Setter Property="BorderBrush" Value="#839CCF"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#B3B3BC" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="Foreground" Value="#A0A0AB" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="Background" Value="#242429" />
+      <Setter Property="BorderBrush" Value="#414148" />
+    </Style>
+    <Style Selector="TextBox.composer">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="7,8"/>
+      <Setter Property="Foreground" Value="#F0F3F6"/>
+      <Setter Property="CaretBrush" Value="#E9EEFC"/>
+      <Setter Property="SelectionBrush" Value="#42557F"/>
+      <Setter Property="SelectionForegroundBrush" Value="#F0F3F6"/>
+    </Style>
+    <Style Selector="TextBox.composer:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="TextBox.composer /template/ TextBlock#PART_Watermark">
+      <Setter Property="Foreground" Value="#ADADB7"/>
+      <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <Style Selector="TextBox.composer:focus /template/ TextBlock#PART_Watermark">
+      <Setter Property="Foreground" Value="#BDBDC5"/>
+      <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#212125" />
+      <Setter Property="BorderBrush" Value="#323238" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="13" />
+    </Style>
+  </Application.Styles>
+</Application>
